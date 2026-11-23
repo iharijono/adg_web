@@ -137,6 +137,42 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Ask Facet teaser */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="overflow-hidden rounded-2xl border border-rose-500/20 bg-gradient-to-br from-rose-500/10 via-background to-background p-8 sm:p-10">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <Badge
+                variant="outline"
+                className="mb-3 border-rose-500/30 bg-rose-500/10 text-rose-600 dark:text-rose-400"
+              >
+                New &middot; Premium add-on &middot; opt-in
+              </Badge>
+              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                Ask Facet: every fact, finally in plain English
+              </h2>
+              <p className="mt-3 max-w-2xl text-muted-foreground">
+                A must-try layer on top of any domain you license — alert
+                narration, a cross-domain digest, and &ldquo;explain this
+                decision&rdquo; answers, delivered in the Slack, Teams or
+                email channel you already watch. Generative AI can make
+                mistakes, so every sentence cites a specific fact Facet
+                already captured — it is never a governed fact, and it never
+                acts on your systems.
+              </p>
+            </div>
+            <Button
+              render={<Link href="/ask-facet" />}
+              nativeButton={false}
+              size="lg"
+              className="shrink-0 bg-rose-600 text-white hover:bg-rose-600/90"
+            >
+              Meet Ask Facet <ArrowRight className="ml-1 size-4" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* Honest labeling */}
       <section className="border-y border-border/60 bg-muted/20 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">

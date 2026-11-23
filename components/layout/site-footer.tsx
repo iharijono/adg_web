@@ -24,6 +24,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/ask-facet" className="hover:text-primary hover:underline hover:underline-offset-4">
+                Ask Facet <span className="text-xs text-muted-foreground/70">(premium add-on)</span>
+              </Link>
+            </li>
           </ul>
         </div>
 

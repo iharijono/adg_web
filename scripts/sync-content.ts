@@ -51,6 +51,12 @@ const PRODUCT_SOURCES: Record<string, string> = {
     "product/one-pagers/trust-risk-threat-intelligence.customer.md",
   "executive-intelligence":
     "product/one-pagers/executive-intelligence.customer.md",
+  // Ask Facet is a premium, opt-in generative-AI add-on -- NOT one of the
+  // seven domains (it is deliberately excluded from domains/*.yaml and
+  // data/products.ts' generated catalog so it never shows up as an eighth
+  // "product" or trips capability-drift checks). Its content is synced
+  // the same way for reuse by the dedicated app/ask-facet/page.tsx route.
+  "ask-facet": "product/one-pagers/ask-facet.customer.md",
 };
 
 /** slug -> source path (relative to ADG_PROD) of bundle/suite prose content. */
