@@ -155,7 +155,7 @@ export default function HomePage() {
                 A must-try layer on top of any domain you license — alert
                 narration, a cross-domain digest, and &ldquo;explain this
                 decision&rdquo; answers, delivered in the Slack, Teams or
-                email channel you already watch. Generative AI can make
+                email channel you already watch. AI-driven output can make
                 mistakes, so every sentence cites a specific fact Facet
                 already captured — it is never a governed fact, and it never
                 acts on your systems.

@@ -9,7 +9,7 @@ import { getProductContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Ask Facet",
   description:
-    "Ask Facet is a premium, opt-in generative-AI layer that narrates your existing Facet facts in plain English -- in the Slack, Teams or email channel you already watch. Not one of Facet's seven fact-based products -- a distinct, clearly badged add-on.",
+    "Ask Facet is a premium, opt-in AI-driven layer that narrates your existing Facet facts in plain English -- in the Slack, Teams or email channel you already watch. Not one of Facet's seven fact-based products -- a distinct, clearly badged add-on.",
 };
 
 export default async function AskFacetPage() {
@@ -51,7 +51,7 @@ export default async function AskFacetPage() {
           <div className="mt-8 flex gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
             <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
             <p className="text-sm text-muted-foreground">
-              <strong className="text-foreground">Generative AI can make mistakes.</strong>{" "}
+              <strong className="text-foreground">AI-driven output can make mistakes.</strong>{" "}
               Ask Facet is narration, not a governed fact — every sentence
               cites a specific fact Facet already captured, and it is never
               required for Governance, Compliance, or Audit output. It is
