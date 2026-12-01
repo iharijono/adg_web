@@ -15,6 +15,15 @@ import { Button } from "@/components/ui/button";
 const PORTAL_PORT = 8502;
 const PROBE_TIMEOUT_MS = 4000;
 
+// Behind Cloudflare (facet-oi.com) the portal lives on the "portal."
+// subdomain: Cloudflare doesn't proxy :8502, an Origin Rule maps that
+// hostname to it. Anywhere else (raw EC2 host), fall back to :8502.
+function portalUrlFor(loc: Location): string {
+  const host = loc.hostname.replace(/^www\./, "");
+  if (host === "facet-oi.com") return `${loc.protocol}//portal.${host}`;
+  return `${loc.protocol}//${loc.hostname}:${PORTAL_PORT}`;
+}
+
 type Status = "checking" | "live" | "unreachable";
 
 export function DemoPortalLink() {
@@ -22,7 +31,7 @@ export function DemoPortalLink() {
   const [portalUrl] = useState<string | null>(() =>
     typeof window === "undefined"
       ? null
-      : `${window.location.protocol}//${window.location.hostname}:${PORTAL_PORT}`
+      : portalUrlFor(window.location)
   );
 
   useEffect(() => {
