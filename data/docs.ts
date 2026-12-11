@@ -78,6 +78,20 @@ export const docs: DocEntry[] = [
     description: "Step-by-step developer guide for instrumenting a Vercel AI SDK application.",
     group: "Vercel AI SDK",
   },
+  {
+    slug: "customer-api-guide",
+    title: "REST API — Developer Guide",
+    description:
+      "Everything you need to build your own UI, dashboard, or automation directly against the REST API: auth, key scoping, pagination, rate limits, errors, and the OpenAPI contract for every endpoint.",
+    group: "REST API & MCP",
+  },
+  {
+    slug: "customer-mcp-guide",
+    title: "MCP Server — Developer Guide",
+    description:
+      "Connect your own agent (LangGraph, CrewAI, a custom orchestrator, or anything else) to Facet's MCP server: the same data and API keys as the REST API, surfaced as MCP tools.",
+    group: "REST API & MCP",
+  },
 ];
 
 export function getDoc(slug: string): DocEntry | undefined {

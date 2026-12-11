@@ -117,6 +117,45 @@ export default function DownloadsPage() {
         </Card>
       </div>
 
+      <h2 className="mt-14 text-xl font-semibold tracking-tight">OpenAPI specs</h2>
+      <p className="mt-2 text-base text-muted-foreground">
+        Versioned, machine-readable contracts for every customer-facing REST
+        API — import one directly into your own client-generation tooling
+        (e.g. <code className="text-foreground">openapi-generator</code>,{" "}
+        <code className="text-foreground">openapi-python-client</code>)
+        instead of hand-writing a client. See the{" "}
+        <Link href="/docs/customer-api-guide" className="text-primary underline underline-offset-4">
+          REST API guide
+        </Link>{" "}
+        for how these are used, and the{" "}
+        <Link href="/docs/customer-mcp-guide" className="text-primary underline underline-offset-4">
+          MCP server guide
+        </Link>{" "}
+        if you&apos;re building an agent instead of a UI/dashboard.
+      </p>
+      <div className="mt-6 grid gap-2 sm:grid-cols-2">
+        {[
+          { name: "Governance", file: "governance.json" },
+          { name: "Analytics", file: "analytics.json" },
+          { name: "FinOps", file: "finops.json" },
+          { name: "Guardrail", file: "guardrail.json" },
+          { name: "Agent", file: "agent.json" },
+          { name: "Meta / Executive Intelligence", file: "meta.json" },
+          { name: "Trust, Risk & Threat Intelligence", file: "trust-risk-threat.json" },
+          { name: "Fact Store (raw-read)", file: "fact-store.json" },
+        ].map((spec) => (
+          <a
+            key={spec.file}
+            href={`/openapi/${spec.file}`}
+            download
+            className="flex items-center justify-between rounded-md border border-border/60 bg-muted/10 px-4 py-2.5 text-sm transition-colors hover:bg-muted/30"
+          >
+            <span>{spec.name}</span>
+            <span className="text-muted-foreground">{spec.file} ↓</span>
+          </a>
+        ))}
+      </div>
+
       <div className="mt-12 rounded-lg border border-border/60 bg-muted/20 p-6">
         <h2 className="font-semibold">Need the framework-specific setup steps?</h2>
         <p className="mt-2 text-base text-muted-foreground">

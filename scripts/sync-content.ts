@@ -85,6 +85,8 @@ const DOC_SOURCES: Record<string, string> = {
     "docs/developer-guides/semantic-mapping-guide.md",
   "sdk-platform-compatibility-guide":
     "docs/developer-guides/sdk-platform-compatibility-guide.md",
+  "customer-api-guide": "docs/api/customer-api-guide.md",
+  "customer-mcp-guide": "docs/api/customer-mcp-guide.md",
   // NOTE: the `*-customer-onboarding-playbook.md` sources are intentionally
   // NOT synced here. They are internal sales/CS enablement material
   // (opportunity-qualification checklists, effort-estimate coaching,
@@ -436,6 +438,40 @@ export function getBundle(slug: string): Bundle | undefined {
   );
 }
 
+const OPENAPI_SPEC_FILES = [
+  "governance.json",
+  "analytics.json",
+  "finops.json",
+  "guardrail.json",
+  "agent.json",
+  "meta.json",
+  "trust-risk-threat.json",
+  "fact-store.json",
+];
+
+/**
+ * Copies the committed OpenAPI contract snapshots
+ * (`ai-decision-governance/docs/api/openapi/*.json`, themselves produced
+ * by that repo's `scripts/export_openapi_specs.py`) into `public/openapi/`
+ * so they're directly downloadable/fetchable at `/openapi/<name>.json` --
+ * the same files a customer's own `openapi-generator`/
+ * `openapi-python-client` run against, just served from this public site
+ * instead of requiring a platform source checkout.
+ */
+function syncOpenApiSpecs() {
+  const destDir = join(REPO_ROOT, "public", "openapi");
+  resetDir(destDir);
+  for (const filename of OPENAPI_SPEC_FILES) {
+    const src = join(ADG_PLATFORM, "docs", "api", "openapi", filename);
+    if (!existsSync(src)) {
+      throw new Error(`sync-content: source file not found: ${src}`);
+    }
+    const dest = join(destDir, filename);
+    writeFileSync(dest, readFileSync(src, "utf-8"), "utf-8");
+    console.log(`  openapi  ${filename.padEnd(32)} <- docs/api/openapi/${filename}`);
+  }
+}
+
 function main() {
   console.log(`Syncing content from:`);
   console.log(`  adg_prod:               ${ADG_PROD}`);
@@ -457,6 +493,7 @@ function main() {
   syncBundles();
   syncDocs();
   syncData();
+  syncOpenApiSpecs();
   generateProductsTs();
   generateBundlesTs();
 
