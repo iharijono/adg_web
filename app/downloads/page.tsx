@@ -156,6 +156,30 @@ export default function DownloadsPage() {
         ))}
       </div>
 
+      <h2 className="mt-14 text-xl font-semibold tracking-tight">MCP tool catalog</h2>
+      <p className="mt-2 text-base text-muted-foreground">
+        A versioned, machine-readable snapshot of every tool this platform&apos;s
+        MCP server exposes — exact name, description, and JSON Schema input
+        shape for each, the same data your MCP client gets back from{" "}
+        <code className="text-foreground">tools/list</code>. Use it to
+        pin/diff your agent integration&apos;s expected tool surface without a
+        live server connection. See the{" "}
+        <Link href="/docs/customer-mcp-guide" className="text-primary underline underline-offset-4">
+          MCP server guide
+        </Link>{" "}
+        for how to connect and call these tools.
+      </p>
+      <div className="mt-6 grid gap-2 sm:grid-cols-2">
+        <a
+          href="/mcp/mcp-catalog.json"
+          download
+          className="flex items-center justify-between rounded-md border border-border/60 bg-muted/10 px-4 py-2.5 text-sm transition-colors hover:bg-muted/30"
+        >
+          <span>MCP tool catalog</span>
+          <span className="text-muted-foreground">mcp-catalog.json ↓</span>
+        </a>
+      </div>
+
       <div className="mt-12 rounded-lg border border-border/60 bg-muted/20 p-6">
         <h2 className="font-semibold">Need the framework-specific setup steps?</h2>
         <p className="mt-2 text-base text-muted-foreground">

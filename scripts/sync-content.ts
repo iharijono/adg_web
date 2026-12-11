@@ -472,6 +472,26 @@ function syncOpenApiSpecs() {
   }
 }
 
+/**
+ * Copies the committed MCP tool catalog snapshot
+ * (`ai-decision-governance/docs/api/mcp-catalog.json`, produced by that
+ * repo's `scripts/export_mcp_catalog.py`) into `public/mcp/` so it's
+ * directly downloadable/fetchable at `/mcp/mcp-catalog.json` -- the MCP
+ * analogue of `syncOpenApiSpecs()` above: every tool's name, description
+ * and JSON Schema input shape, servable without a live MCP connection.
+ */
+function syncMcpCatalog() {
+  const destDir = join(REPO_ROOT, "public", "mcp");
+  resetDir(destDir);
+  const src = join(ADG_PLATFORM, "docs", "api", "mcp-catalog.json");
+  if (!existsSync(src)) {
+    throw new Error(`sync-content: source file not found: ${src}`);
+  }
+  const dest = join(destDir, "mcp-catalog.json");
+  writeFileSync(dest, readFileSync(src, "utf-8"), "utf-8");
+  console.log(`  mcp      mcp-catalog.json                 <- docs/api/mcp-catalog.json`);
+}
+
 function main() {
   console.log(`Syncing content from:`);
   console.log(`  adg_prod:               ${ADG_PROD}`);
@@ -494,6 +514,7 @@ function main() {
   syncDocs();
   syncData();
   syncOpenApiSpecs();
+  syncMcpCatalog();
   generateProductsTs();
   generateBundlesTs();
 

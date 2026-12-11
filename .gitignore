@@ -44,3 +44,4 @@ next-env.d.ts
 # ../adg_prod and ../ai-decision-governance — never hand-edit or commit)
 /content/
 /public/openapi/
+/public/mcp/
