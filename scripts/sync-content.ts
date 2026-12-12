@@ -87,6 +87,34 @@ const DOC_SOURCES: Record<string, string> = {
     "docs/developer-guides/sdk-platform-compatibility-guide.md",
   "customer-api-guide": "docs/api/customer-api-guide.md",
   "customer-mcp-guide": "docs/api/customer-mcp-guide.md",
+  "versioning-and-deprecation-policy":
+    "docs/api/versioning-and-deprecation-policy.md",
+  "dev-integration-points":
+    "docs/developer-guides/dev-integration-points.md",
+  "ide-coding-agent-telemetry-integration-guide":
+    "docs/developer-guides/ide-coding-agent-telemetry-integration-guide.md",
+  "customer-runtime-integration":
+    "docs/adg/customer-runtime-integration.md",
+  "ontology-layer": "docs/adg/ontology-layer.md",
+  "glossary": "docs/glossary.md",
+  "ontology-mapping-config-guide":
+    "docs/onboarding/ontology-mapping-guide.md",
+  "semantic-mapping-config-guide":
+    "docs/onboarding/semantic-mapping-guide.md",
+  "trace-naming-guide": "docs/onboarding/trace-naming.md",
+  "data-redaction-and-dry-run-guide":
+    "docs/onboarding/data-redaction-and-dry-run.md",
+  "sandbox-kit-trial-walkthrough":
+    "docs/onboarding/sandbox-kit-trial-walkthrough.md",
+  // SDK READMEs -- not under docs/, but genuinely public, customer-facing
+  // reference material (install/usage/adapter inventory).
+  "python-sdk-readme": "sdk/adg/README.md",
+  "typescript-sdk-readme": "sdk-node/adg-sdk/README.md",
+  // External Source Connector reference implementations (Path 4). Each
+  // connector's own README is its code-level documentation -- see
+  // dev-integration-points.md's "External Source Connector" row.
+  "langdock-connector-guide":
+    "demos/external-connector-python/langdock/README.md",
   // NOTE: the `*-customer-onboarding-playbook.md` sources are intentionally
   // NOT synced here. They are internal sales/CS enablement material
   // (opportunity-qualification checklists, effort-estimate coaching,
@@ -94,6 +122,14 @@ const DOC_SOURCES: Record<string, string> = {
   // engineers, not customers -- see the "docs health" audit. Do not add
   // them back without first rewriting them as genuinely customer-facing
   // content.
+  //
+  // Also intentionally NOT synced: docs/api/api-catalog.md (internal
+  // "current hosting" audit, cross-linked to ownership-verdict/gap-analysis
+  // docs), docs/onboarding/reference-customers.md (ADG's own internal
+  // testing-strategy rationale, not integration instructions), and
+  // docs/developer-guides/adg-tenant-handbook.md / authoring-a-projection.md
+  // (platform-operator and platform-engineering audiences, not customer
+  // integration developers).
 };
 
 function resetDir(dir: string) {
