@@ -264,6 +264,22 @@ export function FitWizard({ tree }: { tree: DecisionTree }) {
             );
           })}
 
+          {results.some(({ verdict }) => verdict === "go") && (
+            <p className="text-sm text-muted-foreground">
+              &ldquo;Ready today&rdquo; means your application is technically
+              ready to integrate with that product — it does not switch
+              anything on by itself. After you integrate and your data is
+              flowing, an admin still certifies that specific application
+              for that domain in the Customer Portal&apos;s{" "}
+              <strong className="font-medium text-foreground">
+                Account → Products &amp; Domains
+              </strong>{" "}
+              matrix — a deliberate human checkpoint at the end of a
+              successful integration, not an automatic step — before its
+              data starts counting in that domain&apos;s rollups.
+            </p>
+          )}
+
           <div className="flex gap-3 pt-4">
             <Button variant="outline" onClick={goBack}>
               <ArrowLeft className="mr-1 size-4" /> Back

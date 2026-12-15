@@ -221,6 +221,15 @@ export function SuiteFitWizard() {
             </Card>
           )}
 
+          <p className="text-sm text-muted-foreground">
+            Enabling a domain above is a tenant-wide switch — it makes the
+            domain exist as an option. Each application still needs its own
+            separate certification step afterward (Account → Products &amp;
+            Domains), a human checkpoint at the end of a successful
+            integration, before that application&apos;s data counts in the
+            domain&apos;s rollups.
+          </p>
+
           <div className="flex gap-3 pt-4">
             <Button render={<Link href="/contact" />} nativeButton={false}>Talk to us about these results</Button>
             <Button variant="outline" onClick={restart}>
