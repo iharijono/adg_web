@@ -78,6 +78,7 @@ export const products: Product[] = [
       { id: "evidence-chain-how-this-decision-was-reached", name: "Evidence chain: how this decision was reached", status: "available" },
       { id: "evidence-store", name: "Evidence store", status: "available" },
       { id: "governance-dashboard-across-your-frameworks", name: "Governance dashboard across your frameworks", status: "available" },
+      { id: "customer-declared-requirement-evaluation", name: "Declared requirement checks", status: "available" },
     ],
     standaloneSufficientWhen: ["You run a single AI application or agent workflow with one clear regulator or audit relationship","Your main need is proving what decision was made, by what, and why -- not detecting fraud, threats, or cost overruns"],
     upgradeSignals: [
@@ -106,7 +107,7 @@ export const products: Product[] = [
       { id: "alerts-via-slackwebhook", name: "Alerts via Slack/webhook", status: "available" },
       { id: "reliability-profile", name: "Reliability profile", status: "available" },
       { id: "autonomy-and-overrides", name: "Autonomy and overrides", status: "available" },
-      { id: "trust-score-and-risk", name: "Trust Score and risk", status: "available" },
+      { id: "reliability-policy-and-override-rates", name: "Reliability, policy and override rates", status: "available" },
       { id: "catalog", name: "Catalog", status: "available" },
       { id: "capability-and-utilisation-profile", name: "Capability and utilisation profile", status: "available" },
       { id: "tool-usage-with-success-rates", name: "Tool usage with success rates", status: "available" },
@@ -114,6 +115,8 @@ export const products: Product[] = [
       { id: "planning-quality", name: "Planning quality", status: "available" },
       { id: "learning-trends-and-behaviour-profiling", name: "Learning trends and behaviour profiling", status: "available" },
       { id: "reliability-degradation-alerts-to-people-via-slackwebhook", name: "Reliability-degradation alerts to people via Slack/webhook", status: "available" },
+      { id: "task-completion-rework-and-failure-patterns-from-declared-outcomes", name: "Outcome effectiveness", status: "available" },
+      { id: "workflow-variant-comparison-by-success-rate", name: "Workflow variant comparison", status: "available" },
     ],
     standaloneSufficientWhen: ["You need to detect AI quality regressions (accuracy, latency, silent failures) across one or a few AI systems","You run multi-step or multi-agent systems and need to know which execution units (nodes, tools, chains) are trustworthy or flaky","Your main need is operational and execution-level visibility, not policy enforcement, cost attribution or leadership rollups"],
     upgradeSignals: [
@@ -143,6 +146,8 @@ export const products: Product[] = [
       { id: "waste-detection", name: "Waste detection", status: "available" },
       { id: "budgets-next-to-usage", name: "Budgets next to usage", status: "available" },
       { id: "one-view-across-langgraph-semantic-kernel-langchain-openai-agents-pydantic-ai-aws-strands-and-plain-llm-apis", name: "One view across LangGraph, Semantic Kernel, LangChain, OpenAI Agents, Pydantic AI, AWS Strands and plain LLM APIs", status: "available" },
+      { id: "cost-per-successful-outcome-from-customer-declared-outcomes", name: "Cost per successful outcome", status: "available" },
+      { id: "estimated-vs-billed-reconciliation-from-focus-billing-import", name: "Billing reconciliation (estimated vs billed)", status: "available" },
     ],
     standaloneSufficientWhen: ["Your primary pain is attributing LLM/cloud spend to specific teams, apps, or features","You need a defensible cost number, not quality or compliance proof"],
     upgradeSignals: [
@@ -170,6 +175,7 @@ export const products: Product[] = [
       { id: "control-gap-list", name: "Control-gap list", status: "available" },
       { id: "alerts-on-behavioural-drift-and-degrading-policy-effectiveness-via-slack-or-generic-webhook", name: "Alerts on behavioural drift and degrading policy effectiveness via Slack or generic webhook", status: "available" },
       { id: "alerts-on-emerging-risks", name: "Alerts on emerging risks", status: "in_development" },
+      { id: "customer-declared-autonomy-boundaries-with-bypass-detection", name: "Oversight boundaries", status: "available" },
     ],
     standaloneSufficientWhen: ["You already have guardrails/policies in place and need to verify they are actually catching violations before harm occurs","Your main need is policy-enforcement visibility, not a provable decision record or blast-radius analysis"],
     upgradeSignals: [
@@ -194,6 +200,7 @@ export const products: Product[] = [
       { id: "integrity-anomaly-detection-and-alerts", name: "Integrity anomaly detection and alerts", status: "available" },
       { id: "alerts-on-new-high-risk-or-unapproved-decisions", name: "Alerts on new high-risk or unapproved decisions", status: "in_development" },
       { id: "alerts-on-growing-blast-radius", name: "Alerts on growing blast radius", status: "in_development" },
+      { id: "customer-declared-threat-signals-suspected-vs-confirmed-and-control-gaps", name: "Declared threat exposure", status: "available" },
     ],
     standaloneSufficientWhen: ["Your primary concern is blast-radius -- when one AI decision goes wrong, how far does the damage reach and who is exposed","You need risk/threat analysis, not necessarily a regulator-facing audit record or board-level rollup"],
     upgradeSignals: [
@@ -220,6 +227,7 @@ export const products: Product[] = [
       { id: "dashboard-tab-and-api", name: "Dashboard tab and API", status: "available" },
       { id: "posture-forecast", name: "Posture forecast", status: "in_development" },
       { id: "posture-trend-alerts", name: "Posture trend alerts", status: "in_development" },
+      { id: "purpose-specific-trust-assurance-without-a-score", name: "Assurance by purpose (no score)", status: "available" },
     ],
     standaloneSufficientWhen: ["You need a single board/leadership-level view answering \"is our AI under control,\" without needing to operate the underlying operational detail yourself","Your main need is a rollup narrative, not day-to-day decision proof, cost attribution, or violation detection"],
     upgradeSignals: [
