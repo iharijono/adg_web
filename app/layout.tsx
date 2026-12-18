@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     template: "%s — Facet",
   },
   description:
-    "Facet is an AI Operational Intelligence (AIOI) platform: capture a canonical operational fact once from any AI framework, and project it into Governance, Analytics, FinOps, Execution Intelligence, Oversight Intelligence, Trust/Risk/Threat Intelligence and Executive Intelligence.",
+    "Facet is an AI Operational Intelligence (AIOI) platform: capture a canonical operational fact once from any AI framework, and project it into Governance, FinOps, Operational & Agent, AI Safety & Oversight, Risk & Threat and Executive Intelligence.",
   openGraph: {
     title: "Facet — AI Operational Intelligence",
     description:
-      "Capture once, project many times: Governance, Analytics, FinOps, Execution, Oversight, Trust/Risk/Threat and Executive Intelligence for any AI framework.",
+      "Capture once, project many times: Governance, FinOps, Operational & Agent, AI Safety & Oversight, Risk & Threat and Executive Intelligence for any AI framework.",
     url: SITE_URL,
     siteName: "Facet",
     type: "website",

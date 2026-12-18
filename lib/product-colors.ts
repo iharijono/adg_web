@@ -3,7 +3,7 @@ import type { ProductColor } from "@/data/products";
 /**
  * Tailwind class sets per product accent color. Used for icon badges, card
  * accents, and anywhere else a product needs a distinct, consistent color
- * (not just the single brand primary) so a grid of seven products reads as
+ * (not just the single brand primary) so a grid of six products reads as
  * scannable rather than uniform/dull.
  */
 export const PRODUCT_COLOR_CLASSES: Record<

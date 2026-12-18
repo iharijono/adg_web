@@ -141,7 +141,7 @@ export default function DownloadsPage() {
           { name: "Guardrail", file: "guardrail.json" },
           { name: "Agent", file: "agent.json" },
           { name: "Meta / Executive Intelligence", file: "meta.json" },
-          { name: "Trust, Risk & Threat Intelligence", file: "trust-risk-threat.json" },
+          { name: "Risk & Threat Intelligence", file: "trust-risk-threat.json" },
           { name: "Fact Store (raw-read)", file: "fact-store.json" },
         ].map((spec) => (
           <a

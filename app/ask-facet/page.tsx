@@ -9,7 +9,7 @@ import { getProductContent } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Ask Facet",
   description:
-    "Ask Facet is a premium, opt-in AI-driven layer that narrates your existing Facet facts in plain English -- in the Slack, Teams or email channel you already watch. Not one of Facet's seven fact-based products -- a distinct, clearly badged add-on.",
+    "Ask Facet is a premium, opt-in AI-driven layer that narrates your existing Facet facts in plain English -- in the Slack, Teams or email channel you already watch. Not one of Facet's six fact-based products -- a distinct, clearly badged add-on.",
 };
 
 export default async function AskFacetPage() {
@@ -78,7 +78,7 @@ export default async function AskFacetPage() {
       <section className="border-t border-border/60 bg-muted/20 py-10">
         <div className="mx-auto flex max-w-4xl flex-col items-start gap-4 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <Button render={<Link href="/products" />} nativeButton={false} variant="outline">
-            Explore the seven fact-based products <ArrowRight className="ml-1 size-4" />
+            Explore the six fact-based products <ArrowRight className="ml-1 size-4" />
           </Button>
           <Button render={<Link href="/contact" />} nativeButton={false}>
             Ask about enabling Ask Facet

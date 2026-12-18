@@ -80,8 +80,7 @@ const LANG_LABELS: Record<string, string> = {
 const PRODUCT_SLUGS: Record<string, string> = {
   governance: "governance",
   finops: "finops",
-  analytics: "analytics",
-  "execution-intelligence": "execution-intelligence",
+  "operational-agent-intelligence": "operational-agent-intelligence",
   "oversight-intelligence": "oversight-intelligence",
   "trust-risk-threat-intelligence": "trust-risk-threat-intelligence",
   "executive-intelligence": "executive-intelligence",

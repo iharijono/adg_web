@@ -9,7 +9,7 @@ import { products } from "@/data/products";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Seven products, one captured operational fact: Governance, Analytics, FinOps, Execution Intelligence, Oversight Intelligence, Trust/Risk/Threat Intelligence and Executive Intelligence.",
+    "Six products, one captured operational fact: Governance, FinOps, Operational & Agent, AI Safety & Oversight, Risk & Threat and Executive Intelligence.",
 };
 
 export default function ProductsIndexPage() {

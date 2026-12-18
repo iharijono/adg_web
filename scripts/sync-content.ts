@@ -41,10 +41,9 @@ const ADG_PLATFORM =
 /** slug -> source path (relative to ADG_PROD) of the customer-edition one-pager. */
 const PRODUCT_SOURCES: Record<string, string> = {
   governance: "product/one-pagers/governance.customer.md",
-  analytics: "product/one-pagers/analytics.customer.md",
+  "operational-agent-intelligence":
+    "product/one-pagers/operational-agent-intelligence.customer.md",
   finops: "product/one-pagers/finops.customer.md",
-  "execution-intelligence":
-    "product/one-pagers/execution-intelligence.customer.md",
   "oversight-intelligence":
     "product/one-pagers/oversight-intelligence.customer.md",
   "trust-risk-threat-intelligence":
@@ -52,7 +51,7 @@ const PRODUCT_SOURCES: Record<string, string> = {
   "executive-intelligence":
     "product/one-pagers/executive-intelligence.customer.md",
   // Ask Facet is a premium, opt-in generative-AI add-on -- NOT one of the
-  // seven domains (it is deliberately excluded from domains/*.yaml and
+  // six domains (it is deliberately excluded from domains/*.yaml and
   // data/products.ts' generated catalog so it never shows up as an eighth
   // "product" or trips capability-drift checks). Its content is synced
   // the same way for reuse by the dedicated app/ask-facet/page.tsx route.

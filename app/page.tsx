@@ -20,7 +20,7 @@ const PRINCIPLES = [
   },
   {
     title: "Project many times",
-    body: "Governance, Analytics, FinOps and the rest are interpretations of the same captured facts — not separate re-instrumentation projects.",
+    body: "Governance, FinOps, Operational & Agent Intelligence and the rest are interpretations of the same captured facts — not separate re-instrumentation projects.",
   },
   {
     title: "Observe, never intervene",
@@ -56,15 +56,16 @@ export default function HomePage() {
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
             One captured fact.{" "}
             <span className="bg-gradient-to-r from-primary to-violet-500 bg-clip-text text-transparent">
-              Seven ways
+              Six ways
             </span>{" "}
             to put it to work.
           </h1>
           <p className="mt-6 max-w-2xl text-xl text-muted-foreground">
             Facet observes any AI system — agentic or not, any framework, any
             domain — and builds one canonical fact plane from it. Governance,
-            Analytics, FinOps, Execution Intelligence, Oversight Intelligence,
-            Trust/Risk/Threat Intelligence and Executive Intelligence are all
+            FinOps, Operational &amp; Agent Intelligence, AI Safety &amp; Oversight
+            Intelligence, Risk &amp; Threat Intelligence and Executive
+            Intelligence are all
             projections over those same facts, not separate integrations.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
@@ -107,7 +108,7 @@ export default function HomePage() {
             Products
           </p>
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Seven products, one captured fact
+            Six products, one captured fact
           </h2>
           <p className="mt-3 text-muted-foreground">
             Each is sold and used independently by its own buyer — but every

@@ -50,7 +50,7 @@ export const bundles: Bundle[] = [
     pricingStatus: "unbundled",
     tagline: "Know which execution units in your AI-driven operations you can trust, whether your guardrails are really catching violations, and how far a bad decision's damage reaches -- before it reaches a person or a shipment.",
     targetIndustries: ["Transportation","Logistics","Manufacturing","Energy and utilities"],
-    includesDomains: ["oversight-intelligence","trust-risk-threat-intelligence","execution-intelligence"],
+    includesDomains: ["oversight-intelligence","trust-risk-threat-intelligence","operational-agent-intelligence"],
   },
 ];
 
