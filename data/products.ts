@@ -196,7 +196,7 @@ export const products: Product[] = [
       { id: "risk-level-breakdown", name: "Risk-level breakdown", status: "available" },
       { id: "threat-impact-tracing", name: "Threat impact tracing", status: "available" },
       { id: "blast-radius-analysis", name: "Blast-radius analysis", status: "available" },
-      { id: "decision-trust-posture", name: "Decision Trust Posture", status: "available" },
+      { id: "decision-integrity-and-containment", name: "Decision integrity and containment", status: "available" },
       { id: "integrity-anomaly-detection-and-alerts", name: "Integrity anomaly detection and alerts", status: "available" },
       { id: "alerts-on-new-high-risk-or-unapproved-decisions", name: "Alerts on new high-risk or unapproved decisions", status: "in_development" },
       { id: "alerts-on-growing-blast-radius", name: "Alerts on growing blast radius", status: "in_development" },
