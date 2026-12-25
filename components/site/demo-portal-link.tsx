@@ -143,17 +143,24 @@ export function DemoPortalLink() {
         >
           Check again
         </Button>
-        {portalUrl && (
+      </div>
+      {portalUrl && (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Direct link:{" "}
           <a
             href={portalUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-muted-foreground underline underline-offset-4"
+            className="font-medium text-foreground underline underline-offset-4"
           >
-            Already running? Open the portal anyway
+            {portalUrl.replace(/^https?:\/\//, "")}
           </a>
-        )}
-      </div>
+          . If this page says no session was detected but the demo is running,
+          your network or browser may be blocking this check, so open the link
+          directly. If it does not load, a corporate proxy or DNS filter may be
+          blocking the portal address.
+        </p>
+      )}
     </div>
   );
 }
