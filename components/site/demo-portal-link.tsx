@@ -13,7 +13,14 @@ import { Button } from "@/components/ui/button";
 // the portal URL from whatever host served this page (it's always the
 // same instance) and probe it client-side at runtime.
 const PORTAL_PORT = 8502;
-const PROBE_TIMEOUT_MS = 4000;
+// A single 4 s probe is too strict for a demo that was just (re)started or
+// sits behind a busy edge: the first request can be slow or reset even though
+// the portal is up. Try a few times, wait longer each time, and keep
+// re-checking in the background until it answers.
+const PROBE_TIMEOUT_MS = 8000;
+const PROBE_ATTEMPTS = 3;
+const PROBE_RETRY_DELAY_MS = 1500;
+const RECHECK_INTERVAL_MS = 15000;
 
 // Behind Cloudflare (facet-oi.com) the portal lives on the "portal."
 // subdomain: Cloudflare doesn't proxy :8502, an Origin Rule maps that
@@ -34,27 +41,63 @@ export function DemoPortalLink() {
       : portalUrlFor(window.location)
   );
 
+  const [recheck, setRecheck] = useState(0);
+
   useEffect(() => {
     if (!portalUrl) return;
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const controllers = new Set<AbortController>();
 
-    // mode: "no-cors" -- the Customer Portal (Streamlit) doesn't send
-    // CORS headers for this origin, so the response is opaque. We can't
-    // read its status, but a network error (connection refused, DNS
-    // failure, timeout) still rejects the promise, which is all the
-    // signal we need to distinguish "live" from "not provisioned".
-    fetch(portalUrl, { mode: "no-cors", signal: controller.signal })
-      .then(() => setStatus("live"))
-      .catch(() => setStatus("unreachable"))
-      .finally(() => clearTimeout(timeout));
+    // mode: "no-cors" -- the portal sends no CORS headers for this origin, so
+    // the response is opaque. We can't read its status, but a network error
+    // (connection refused, DNS failure, reset, timeout) still rejects the
+    // promise, which is all the signal we need. cache: "no-store" so a failed
+    // or stale answer is never reused.
+    async function probeOnce(): Promise<boolean> {
+      const controller = new AbortController();
+      controllers.add(controller);
+      const timeout = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+      try {
+        await fetch(portalUrl as string, {
+          mode: "no-cors",
+          cache: "no-store",
+          signal: controller.signal,
+        });
+        return true;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timeout);
+        controllers.delete(controller);
+      }
+    }
+
+    async function probe() {
+      for (let attempt = 0; attempt < PROBE_ATTEMPTS && !cancelled; attempt++) {
+        if (await probeOnce()) {
+          if (!cancelled) setStatus("live");
+          return;
+        }
+        if (attempt < PROBE_ATTEMPTS - 1) {
+          await new Promise((r) => setTimeout(r, PROBE_RETRY_DELAY_MS));
+        }
+      }
+      if (cancelled) return;
+      setStatus("unreachable");
+      // Keep checking quietly: the demo may simply still be starting.
+      timer = setTimeout(probe, RECHECK_INTERVAL_MS);
+    }
+
+    probe();
 
     return () => {
-      clearTimeout(timeout);
-      controller.abort();
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+      controllers.forEach((c) => c.abort());
     };
-  }, [portalUrl]);
+  }, [portalUrl, recheck]);
 
   if (status === "checking") {
     return (
@@ -81,14 +124,36 @@ export function DemoPortalLink() {
 
   return (
     <div className="mt-8 rounded-lg border border-border/60 bg-muted/20 p-6">
-      <p className="font-medium">No demo session is currently running.</p>
+      <p className="font-medium">No demo session detected yet.</p>
       <p className="mt-2 text-sm text-muted-foreground">
         Request a live walkthrough and we&apos;ll schedule one, or spin up a
-        session for you.
+        session for you. This page keeps checking, and switches to the portal
+        link as soon as a session answers.
       </p>
-      <Button render={<Link href="/contact" />} nativeButton={false} className="mt-4">
-        Request a live walkthrough
-      </Button>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <Button render={<Link href="/contact" />} nativeButton={false}>
+          Request a live walkthrough
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setStatus("checking");
+            setRecheck((n) => n + 1);
+          }}
+        >
+          Check again
+        </Button>
+        {portalUrl && (
+          <a
+            href={portalUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-muted-foreground underline underline-offset-4"
+          >
+            Already running? Open the portal anyway
+          </a>
+        )}
+      </div>
     </div>
   );
 }
