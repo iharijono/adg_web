@@ -50,22 +50,21 @@ export function DemoPortalLink() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const controllers = new Set<AbortController>();
 
-    // mode: "no-cors" -- the portal sends no CORS headers for this origin, so
-    // the response is opaque. We can't read its status, but a network error
-    // (connection refused, DNS failure, reset, timeout) still rejects the
-    // promise, which is all the signal we need. cache: "no-store" so a failed
-    // or stale answer is never reused.
+    // Same-origin liveness signal: the website's own nginx asks the portal
+    // server-side (see nginx.conf, location /demo-live) and returns a normal,
+    // readable HTTP status -- 200 when the portal answers, 502/503/504 when it
+    // does not. No cross-subdomain request from the visitor's browser, so
+    // nothing here depends on that browser reaching the portal's own host.
     async function probeOnce(): Promise<boolean> {
       const controller = new AbortController();
       controllers.add(controller);
       const timeout = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
       try {
-        await fetch(portalUrl as string, {
-          mode: "no-cors",
+        const res = await fetch("/demo-live", {
           cache: "no-store",
           signal: controller.signal,
         });
-        return true;
+        return res.ok;
       } catch {
         return false;
       } finally {
