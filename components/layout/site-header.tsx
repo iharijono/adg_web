@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { products } from "@/data/products";
 import { Button } from "@/components/ui/button";
+import { SiteHeaderMobileNav } from "@/components/layout/site-header-mobile-nav";
 
 const NAV_LINKS = [
   { href: "/products", label: "Products" },
@@ -14,13 +15,16 @@ const NAV_LINKS = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-1">
+          <SiteHeaderMobileNav />
+        <Link href="/" className="flex min-w-0 items-center gap-2 font-semibold tracking-tight">
           <span className="text-lg text-primary">Facet</span>
           <span className="hidden text-xs font-normal text-muted-foreground sm:inline">
             AI Operational Intelligence
           </span>
         </Link>
+        </div>
 
         <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
           {NAV_LINKS.map((link) => (
@@ -34,12 +38,13 @@ export function SiteHeader() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <Button render={<Link href="/contact" />} nativeButton={false} variant="ghost" size="sm" className="hidden sm:inline-flex">
             Contact
           </Button>
-          <Button render={<Link href="/demo" />} nativeButton={false} size="sm">
-            Try the live demo
+          <Button render={<Link href="/demo" />} nativeButton={false} size="sm" className="max-sm:px-2.5">
+            <span className="sm:hidden">Demo</span>
+            <span className="hidden sm:inline">Try the live demo</span>
           </Button>
         </div>
       </div>
