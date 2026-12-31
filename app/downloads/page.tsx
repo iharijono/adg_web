@@ -138,7 +138,7 @@ export default function DownloadsPage() {
           { name: "Governance", file: "governance.json" },
           { name: "Analytics", file: "analytics.json" },
           { name: "FinOps", file: "finops.json" },
-          { name: "Guardrail", file: "guardrail.json" },
+          { name: "Control Posture & Oversight", file: "control-posture-oversight.json" },
           { name: "Agent", file: "agent.json" },
           { name: "Meta / Executive Intelligence", file: "meta.json" },
           { name: "Risk & Threat Intelligence", file: "trust-risk-threat.json" },

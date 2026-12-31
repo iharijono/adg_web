@@ -81,7 +81,7 @@ const PRODUCT_SLUGS: Record<string, string> = {
   governance: "governance",
   finops: "finops",
   "operational-agent-intelligence": "operational-agent-intelligence",
-  "oversight-intelligence": "oversight-intelligence",
+  "control-posture-oversight": "control-posture-oversight",
   "trust-risk-threat-intelligence": "trust-risk-threat-intelligence",
   "executive-intelligence": "executive-intelligence",
 };

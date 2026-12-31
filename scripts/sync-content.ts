@@ -44,8 +44,8 @@ const PRODUCT_SOURCES: Record<string, string> = {
   "operational-agent-intelligence":
     "product/one-pagers/operational-agent-intelligence.customer.md",
   finops: "product/one-pagers/finops.customer.md",
-  "oversight-intelligence":
-    "product/one-pagers/oversight-intelligence.customer.md",
+  "control-posture-oversight":
+    "product/one-pagers/control-posture-oversight.customer.md",
   "trust-risk-threat-intelligence":
     "product/one-pagers/trust-risk-threat-intelligence.customer.md",
   "executive-intelligence":
@@ -477,7 +477,7 @@ const OPENAPI_SPEC_FILES = [
   "governance.json",
   "analytics.json",
   "finops.json",
-  "guardrail.json",
+  "control-posture-oversight.json",
   "agent.json",
   "meta.json",
   "trust-risk-threat.json",

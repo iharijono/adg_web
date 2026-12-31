@@ -29,12 +29,20 @@ export interface Bundle {
 
 export const bundles: Bundle[] = [
   {
+    slug: "control-critical-operations-suite",
+    name: "Facet Control-Critical Operations Suite",
+    pricingStatus: "unbundled",
+    tagline: "Know which execution units in your AI-driven operations you can trust, whether your policy checks are really catching violations, and how far a bad decision's damage reaches -- before it reaches a person or a shipment.",
+    targetIndustries: ["Transportation","Logistics","Manufacturing","Energy and utilities"],
+    includesDomains: ["control-posture-oversight","trust-risk-threat-intelligence","operational-agent-intelligence"],
+  },
+  {
     slug: "financial-services-suite",
     name: "Facet Financial Services Suite",
     pricingStatus: "unbundled",
-    tagline: "A provable record of every AI decision, how far a bad one could reach, and whether your guardrails actually caught it -- for banks, insurers, and payment providers.",
+    tagline: "A provable record of every AI decision, how far a bad one could reach, and whether your policy checks actually caught it -- for banks, insurers, and payment providers.",
     targetIndustries: ["Banking","Insurance","Payment providers"],
-    includesDomains: ["governance","trust-risk-threat-intelligence","oversight-intelligence"],
+    includesDomains: ["governance","trust-risk-threat-intelligence","control-posture-oversight"],
   },
   {
     slug: "public-sector-suite",
@@ -42,15 +50,7 @@ export const bundles: Bundle[] = [
     pricingStatus: "unbundled",
     tagline: "A defensible, auditable record of every AI-assisted decision your agency makes, with a single leadership-level view of whether it stayed under control.",
     targetIndustries: ["Government agencies","Regulatory bodies","Public-sector AI programs"],
-    includesDomains: ["governance","oversight-intelligence","executive-intelligence"],
-  },
-  {
-    slug: "safety-critical-operations-suite",
-    name: "Facet Safety-Critical Operations Suite",
-    pricingStatus: "unbundled",
-    tagline: "Know which execution units in your AI-driven operations you can trust, whether your guardrails are really catching violations, and how far a bad decision's damage reaches -- before it reaches a person or a shipment.",
-    targetIndustries: ["Transportation","Logistics","Manufacturing","Energy and utilities"],
-    includesDomains: ["oversight-intelligence","trust-risk-threat-intelligence","operational-agent-intelligence"],
+    includesDomains: ["governance","control-posture-oversight","executive-intelligence"],
   },
 ];
 
